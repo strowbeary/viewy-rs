@@ -9,6 +9,7 @@
         "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
     font-family: var(--system-ui);
     --color-shadow: rgba(0, 0, 0, 0.1);
+    background-color: var(--background, Canvas);
 }
 
 body {
@@ -18,4 +19,23 @@ body {
 
 * {
     box-sizing: border-box;
+}
+
+/* Keep the sidebar wide enough for its longest active label. */
+.stack--vertical:has(+ .page-content) {
+    flex: 0 0 15.75rem;
+}
+
+.page-content {
+    min-width: 0;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
 }

@@ -48,7 +48,8 @@ pub fn default_layout<'a>() -> Layout<'a> {
                             ),
                     ),
             )
-            .append_child(View::new().flex_grow(1).append_child(content))
+            .append_child(View::new()
+                .add_class("page-content").flex_grow(1).append_child(content))
             .into()
     };
 }
